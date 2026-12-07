@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spichlerz Lipowo — sala weselna na Warmii</title>
+<meta name="description" content="Sala weselna w dawnym kamiennym spichlerzu na Warmii. Do 160 gości. Wolne soboty 2027 i 2028.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nag" id="nag">
+  <div class="nag-gora">
+    <button class="nag-menu-btn" aria-label="Menu" id="menuBtn"><span></span><span></span></button>
+    <a class="nag-miejsce" href="#kontakt">Lipowo · Warmia</a>
+    <a class="nag-logo" href="#">
+      <span class="nag-logo-1">Spichlerz</span>
+      <span class="nag-logo-2">Lipowo</span>
+    </a>
+    <div class="nag-prawa">
+      <a class="nag-tel" href="tel:+48600000000">+48 600 000 000</a>
+      <button class="btn btn-jasny" data-ogladanie>Umów oglądanie</button>
+    </div>
+    <a class="nag-tel-ikona" href="tel:+48600000000" aria-label="Zadzwoń">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+    </a>
+  </div>
+  <nav class="nag-menu" id="menu">
+    <a href="#sala">Sala</a>
+    <a href="#terminy">Wolne terminy</a>
+    <a href="#menu-weselne">Menu i ceny</a>
+    <a href="#noclegi">Noclegi</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#opinie">Opinie</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <picture>
+    <source media="(max-width: 700px)" srcset="img/sala-wieczor-m.jpg">
+    <img class="hero-foto" src="img/sala-wieczor.jpg" alt="Sala w spichlerzu wieczorem, kamienne ściany i drewniany dach ze światełkami">
+  </picture>
+  <div class="hero-srodek">
+    <h1 class="hero-nazwa">Spichlerz Lipowo</h1>
+    <p class="hero-pod">Sala weselna w kamiennym spichlerzu z 1894 roku · do 160 gości</p>
+    <div class="hero-przyciski">
+      <a class="btn btn-obrys" href="#terminy">Wolne soboty 2027–28</a>
+      <button class="btn btn-obrys" data-ogladanie>Umów oglądanie sali</button>
+    </div>
+  </div>
+  <button class="hero-najblizsza" id="najblizsza" type="button">
+    <span class="hn-et">Najbliższa wolna sobota w sezonie</span>
+    <span class="hn-data" id="najblizszaData">—</span>
+    <span class="hn-strz" aria-hidden="true">→</span>
+  </button>
+</section>
+
+<section class="terminy" id="terminy">
+  <div class="terminy-wew">
+    <div class="terminy-nag">
+      <div>
+        <h2 class="tyt">Wolne soboty</h2>
+        <p class="terminy-opis">Kalendarz aktualizujemy codziennie. Kliknij wolną sobotę, a przytrzymamy ją dla Was przez 7 dni, bez zaliczki.</p>
+      </div>
+      <div class="lata" role="tablist" aria-label="Rok">
+        <button class="rok" role="tab" data-rok="2027" aria-selected="true">2027</button>
+        <button class="rok" role="tab" data-rok="2028" aria-selected="false">2028</button>
+      </div>
+    </div>
+
+    <div class="terminy-pasek">
+      <p class="licznik"><strong id="ileWolnych">0</strong> <span id="ileWolnychTekst">wolnych sobót</span> w <span id="ktoryRok">2027</span></p>
+      <ul class="legenda">
+        <li><i class="kw kw-wolna"></i>wolna</li>
+        <li><i class="kw kw-zajeta"></i>zajęta</li>
+        <li><i class="kw kw-wstepna"></i>wstępna rezerwacja</li>
+      </ul>
+    </div>
+
+    <div class="miesiace" id="miesiace"></div>
+
+    <p class="terminy-dopisek">Piątki i niedziele są o 15% tańsze, a wesela od listopada do marca o 20%. O wolne piątki i niedziele zapytajcie telefonicznie: <a href="tel:+48600000000">+48 600 000 000</a>.</p>
+  </div>
+</section>
+
+<section class="sala" id="sala">
+  <p class="sala-wstep">Spichlerz stoi w Lipowie od 1894 roku. Grube kamienne ściany, drewniana więźba i parkiet, na którym tańczy się do czwartej rano. Na dzień wesela cały obiekt jest tylko Wasz.</p>
+  <div class="sala-uklad">
+    <img src="img/budynek-ogrod.jpg" alt="Kamienny spichlerz z ogrodem od frontu" loading="lazy">
+    <div class="sala-fakty">
+      <p class="et">Sala</p>
+      <h2 class="tyt-m">Spichlerz Lipowo</h2>
+      <dl>
+        <div><dt>Goście</dt><dd>od 60 do 160 osób</dd></div>
+        <div><dt>Parkiet</dt><dd>120 m², drewniany</dd></div>
+        <div><dt>Ślub plenerowy</dt><dd>w ogrodzie, do 160 krzeseł</dd></div>
+        <div><dt>Na wyłączność</dt><dd>od 12:00 do 4:00</dd></div>
+        <div><dt>Noclegi</dt><dd>42 miejsca obok sali</dd></div>
+        <div><dt>Parking</dt><dd>60 aut, bezpłatny</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="menu-sekcja" id="menu-weselne">
+  <div class="wew">
+    <div class="sek-nag">
+      <h2 class="tyt">Menu i ceny</h2>
+      <p>Ceny za osobę dorosłą, z obsługą kelnerską i salą na wyłączność. Dzieci do 3 lat nie płacą, a od 4 do 12 lat płacą połowę.</p>
+    </div>
+    <div class="ceny-tel"><div><span>Klasyczne</span><b>290 zł</b></div><div><span>Staropolskie</span><b>340 zł</b></div><div><span>Degustacyjne</span><b>390 zł</b></div></div>
+    <div class="tabela-ramka">
+      <table class="menu-tab">
+        <thead>
+          <tr><th></th><th>Klasyczne<span>290 zł</span></th><th>Staropolskie<span>340 zł</span></th><th>Degustacyjne<span>390 zł</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Na powitanie</th><td>chleb ze smalcem, ogórki małosolne</td><td>chleb, smalec, deska wędlin z wędzarni</td><td>tatar z polędwicy, pasztet z dziczyzny</td></tr>
+          <tr><th>Zupa</th><td>rosół z domowym makaronem</td><td>rosół albo żurek w chlebie</td><td>krem z białych warzyw z oliwą truflową</td></tr>
+          <tr><th>Danie główne</th><td>schab, kurczak, ziemniaki, surówki</td><td>golonka, kaczka z jabłkami, kluski śląskie</td><td>polędwiczka, sandacz, risotto z grzybami</td></tr>
+          <tr><th>Zimna płyta</th><td>6 pozycji</td><td>9 pozycji</td><td>12 pozycji, owoce morza</td></tr>
+          <tr><th>Kolacje gorące</th><td>2</td><td>3</td><td>3 + stół wiejski</td></tr>
+          <tr><th>Słodki stół</th><td>ciasta domowe</td><td>ciasta, owoce, ciasteczka</td><td>ciasta, monoporcje, fontanna czekoladowa</td></tr>
+          <tr><th>Napoje</th><td colspan="3" class="wspolne">kawa, herbata, soki i woda bez limitu. Alkohol możecie przywieźć swój, bez opłaty korkowej.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="w-cenie">
+      <p class="et">W cenie każdego menu</p>
+      <ul>
+        <li>degustacja dla Pary Młodej dla 4 osób</li>
+        <li>dekoracja stołów: obrusy, świece, zieleń</li>
+        <li>pokój do przygotowań Panny Młodej</li>
+        <li>apartament dla Pary Młodej na noc poślubną</li>
+        <li>parkiet, nagłośnienie dla zespołu, oświetlenie sali</li>
+        <li>parking i ochrona do rana</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="pas-zdjecie">
+  <img src="img/stol.jpg" alt="Nakryty stół weselny ze świecami i światełkami" loading="lazy">
+</section>
+
+<section class="noclegi" id="noclegi">
+  <div class="wew noclegi-uklad">
+    <div>
+      <h2 class="tyt">Noclegi</h2>
+      <p class="noclegi-tekst">Dom gościnny stoi 40 metrów od sali. Goście nie muszą szukać hotelu ani zamawiać taksówek o czwartej rano. Rano czeka śniadanie, a w niedzielę poprawiny w tej samej sali.</p>
+      <ul class="lista-kres">
+        <li><b>18 pokoi</b>, łącznie 42 miejsca</li>
+        <li><b>180 zł</b> za osobę ze śniadaniem</li>
+        <li><b>Apartament</b> dla Pary Młodej w cenie wesela</li>
+        <li><b>Poprawiny</b> w niedzielę od 13:00, 95 zł za osobę</li>
+      </ul>
+    </div>
+    <img src="img/pokoj-pani-mlodej.jpg" alt="Pokój do przygotowań z kamienną ścianą i szezlongiem" loading="lazy">
+  </div>
+</section>
+
+<section class="galeria" id="galeria">
+  <div class="wew">
+    <h2 class="tyt">Galeria</h2>
+    <div class="gal" id="gal">
+      <button class="g g-duze" data-src="img/sala-wieczor.jpg"><img src="img/sala-wieczor-m.jpg" alt="Sala wieczorem" loading="lazy"></button>
+      <button class="g g-pion" data-src="img/kieliszki.jpg"><img src="img/kieliszki.jpg" alt="Kieliszki na stole przy światełkach" loading="lazy"></button>
+      <button class="g" data-src="img/budynek.jpg"><img src="img/budynek.jpg" alt="Spichlerz od podjazdu" loading="lazy"></button>
+      <button class="g" data-src="img/tort.jpg"><img src="img/tort.jpg" alt="Tort weselny z kwiatami" loading="lazy"></button>
+      <button class="g" data-src="img/krojenie-tortu.jpg"><img src="img/krojenie-tortu.jpg" alt="Krojenie tortu" loading="lazy"></button>
+      <button class="g" data-src="img/slodki-stol.jpg"><img src="img/slodki-stol.jpg" alt="Słodki stół z ciasteczkami" loading="lazy"></button>
+      <button class="g" data-src="img/stol.jpg"><img src="img/stol.jpg" alt="Stół weselny przy świecach" loading="lazy"></button>
+      <button class="g" data-src="img/budynek-ogrod.jpg"><img src="img/budynek-ogrod.jpg" alt="Ogród przed spichlerzem" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="opinie" id="opinie">
+  <div class="wew">
+    <p class="opinie-ocena"><b>4,9</b> · 86 opinii w Google</p>
+    <div class="opinie-lista">
+      <figure>
+        <blockquote>„Oglądaliśmy dziewięć sal i wybraliśmy tę, bo jako jedyna od razu powiedziała, które soboty są wolne. Wieczorem, przy światełkach, sala wygląda lepiej niż na zdjęciach.”</blockquote>
+        <figcaption>Ola i Kuba · wesele 13 września 2025</figcaption>
+      </figure>
+      <figure>
+        <blockquote>„Goście do dziś mówią o kaczce z jabłkami. Pani Ewa ogarnęła wszystko, łącznie z naszym spóźnionym DJ-em.”</blockquote>
+        <figcaption>Marta i Paweł · wesele 7 czerwca 2025</figcaption>
+      </figure>
+      <figure>
+        <blockquote>„Wszyscy spali na miejscu, rano było śniadanie, a o 13:00 poprawiny. Nikt nie musiał nigdzie jechać.”</blockquote>
+        <figcaption>Natalia i Bartek · wesele 23 sierpnia 2025</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="wew kontakt-uklad">
+    <div>
+      <h2 class="tyt">Przyjedźcie zobaczyć salę</h2>
+      <p class="kontakt-tekst">Oprowadzamy w soboty i niedziele od 11:00 do 16:00, w tygodniu po telefonie. Spotkanie trwa około 40 minut, z degustacją przystawek.</p>
+      <div class="kontakt-btny">
+        <button class="btn btn-pelny-c" data-ogladanie>Umów oglądanie sali</button>
+        <a class="btn btn-obrys-c" href="#terminy">Zobacz wolne soboty</a>
+      </div>
+    </div>
+    <dl class="kontakt-dane">
+      <div><dt>Adres</dt><dd>Lipowo, woj. warmińsko-mazurskie<br>(adres przykładowy)</dd></div>
+      <div><dt>Dojazd</dt><dd>25 minut od Olsztyna, 2 godziny od Warszawy drogą S7</dd></div>
+      <div><dt>Telefon</dt><dd><a href="tel:+48600000000">+48 600 000 000</a><br>Ewa, koordynatorka wesel</dd></div>
+      <div><dt>E-mail</dt><dd><a href="mailto:wesela@twojadomena.pl">wesela@twojadomena.pl</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer class="stopka">
+  <div class="wew stopka-uklad">
+    <div class="stopka-logo"><span>Spichlerz</span><small>Lipowo</small></div>
+    <p>Koncept strony. Nazwa, ceny, opinie i dane kontaktowe są przykładowe. Zdjęcia: Pexels.</p>
+  </div>
+</footer>
+
+<div class="dol-pasek">
+  <a href="tel:+48600000000">Zadzwoń</a>
+  <a href="#terminy" class="dol-gl">Wolne soboty</a>
+</div>
+
+<div class="lupa" id="lupa" hidden>
+  <button class="lupa-x" aria-label="Zamknij">×</button>
+  <img alt="">
+</div>
+
+<div class="okno" id="okno" hidden>
+  <div class="okno-tlo" data-zamknij></div>
+  <div class="okno-karta" role="dialog" aria-modal="true" aria-labelledby="oknoTyt">
+    <button class="okno-x" data-zamknij aria-label="Zamknij">×</button>
+
+    <form class="okno-krok" id="formTermin" autocomplete="off">
+      <p class="okno-et" id="oknoEt">Wolny termin</p>
+      <h3 class="okno-tyt" id="oknoTyt">Sobota, 12 czerwca 2027</h3>
+      <dl class="okno-fakty">
+        <div><dt>Menu weselne</dt><dd>od 290 zł / os.</dd></div>
+        <div><dt>Goście</dt><dd>60–160 osób</dd></div>
+        <div><dt>Do której</dt><dd>do 4:00, poprawiny w niedzielę</dd></div>
+      </dl>
+      <div class="pola">
+        <label>Imię i nazwisko<input name="imie" required autocomplete="off"></label>
+        <label>Telefon<input name="tel" type="tel" required autocomplete="off" inputmode="tel"></label>
+        <label>Liczba gości
+          <select name="goscie">
+            <option>60–80</option><option selected>80–120</option><option>120–160</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn btn-pelny" type="submit">Przytrzymajcie ten termin</button>
+      <p class="okno-maly">Bez zaliczki. Trzymamy termin 7 dni, w tym czasie umawiamy oglądanie sali.</p>
+    </form>
+
+    <form class="okno-krok" id="formOgladanie" autocomplete="off" hidden>
+      <p class="okno-et">Oglądanie sali</p>
+      <h3 class="okno-tyt">Przyjedźcie zobaczyć salę</h3>
+      <p class="okno-tekst">Oprowadzamy w soboty i niedziele od 11:00 do 16:00, w tygodniu po wcześniejszym telefonie. Trwa to około 40 minut, z degustacją przystawek.</p>
+      <div class="pola">
+        <label>Dzień
+          <select name="dzien" id="dniOgladania"></select>
+        </label>
+        <label>Imię i nazwisko<input name="imie" required autocomplete="off"></label>
+        <label>Telefon<input name="tel" type="tel" required autocomplete="off" inputmode="tel"></label>
+      </div>
+      <button class="btn btn-pelny" type="submit">Umów oglądanie</button>
+    </form>
+
+    <div class="okno-krok okno-gotowe" id="gotowe" hidden>
+      <p class="okno-et">Gotowe</p>
+      <h3 class="okno-tyt" id="gotoweTyt">Termin czeka na Was</h3>
+      <p class="okno-tekst" id="gotoweTekst"></p>
+      <button class="btn btn-pelny" data-zamknij type="button">Zamknij</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
