@@ -157,5 +157,12 @@
   const dol = document.querySelector(".dol-pasek");
   addEventListener("scroll", () => dol.classList.toggle("widoczny", scrollY > innerHeight * .8), { passive: true });
 
+  // film w hero: stoi przy „ogranicz ruch”, pauzuje poza ekranem
+  const film = document.getElementById("heroFilm");
+  if (film) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { film.removeAttribute("autoplay"); film.pause(); }
+    else new IntersectionObserver(([w]) => { w.isIntersecting ? film.play().catch(() => {}) : film.pause(); }).observe(film);
+  }
+
   rysuj(2027);
 })();
