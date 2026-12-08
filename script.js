@@ -1,4 +1,4 @@
-// Spichlerz Lipowo — wolne soboty (dane przykładowe, liczone tak samo przy każdym wejściu)
+// Spichlerz Lipowo — wolne terminy (dane przykładowe, liczone tak samo przy każdym wejściu)
 (() => {
   const MIES = ["Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec", "Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad", "Grudzień"];
   const MIES_D = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
@@ -159,7 +159,7 @@
         <i>${wolne ? wolne + " " + odmiana(wolne, "wolna", "wolne", "wolnych") : "brak"}</i></button>`;
     }).join("");
     const dz = oglDni[oD];
-    $("#oglDzien").textContent = `${DZIEN_P(dz.d)} · wybierzcie godzinę`;
+    $("#oglDzien").textContent = `2. Godzina · ${DZIEN_P(dz.d).toLowerCase()}`;
     oGodz.innerHTML = GODZ.map((h, i) => {
       const twoja = oTwoja && oTwoja[0] === oD && oTwoja[1] === i;
       const kl = twoja ? " twoja" : dz.zajete[i] ? " zajeta" : i === oG ? " on" : "";
@@ -194,7 +194,7 @@
 
   // ---------- nagłówek ----------
   const nag = $("#nag");
-  const naScroll = () => nag.classList.toggle("przewiniety", scrollY > innerHeight * .6);
+  const naScroll = () => nag.classList.toggle("przewiniety", scrollY > 40);
   addEventListener("scroll", naScroll, { passive: true }); naScroll();
   $("#menuBtn").addEventListener("click", () => $("#menu").classList.toggle("otwarte"));
   $("#menu").addEventListener("click", e => { if (e.target.closest("a")) $("#menu").classList.remove("otwarte"); });
@@ -208,13 +208,6 @@
   // pasek na dole telefonu po zjechaniu ze zdjęcia
   const dol = document.querySelector(".dol-pasek");
   addEventListener("scroll", () => dol.classList.toggle("widoczny", scrollY > innerHeight * .8), { passive: true });
-
-  // film w hero: stoi przy „ogranicz ruch”, pauzuje poza ekranem
-  const film = document.getElementById("heroFilm");
-  if (film) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { film.removeAttribute("autoplay"); film.pause(); }
-    else new IntersectionObserver(([w]) => { w.isIntersecting ? film.play().catch(() => {}) : film.pause(); }).observe(film);
-  }
 
   rysuj(2027);
 })();
