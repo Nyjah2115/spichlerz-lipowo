@@ -317,3 +317,49 @@ section[id] { scroll-margin-top: 122px; }
   .sob small { font-size: 10px; }
   .nag-logo-2 { font-size: 10px; }
 }
+
+/* ---------- oglądanie sali ---------- */
+.ogladanie { background: var(--krem-2); padding: 110px 0 120px; scroll-margin-top: 60px; }
+.ogl-uklad { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: 80px; align-items: start; }
+.ogl-tekst { color: var(--szary); margin: 22px 0 28px; max-width: 440px; }
+.ogl-plan div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--linia); font-size: 14px; }
+.ogl-plan div:first-child { border-top: 1px solid var(--linia); }
+.ogl-plan dt { font-weight: 500; }
+.ogl-plan dd { color: var(--szary); }
+.ogl-tydzien { margin-top: 24px; font-size: 13px; color: var(--szary); }
+.ogl-tydzien a { color: var(--tekst); border-bottom: 1px solid var(--linia); white-space: nowrap; }
+.ogl-karta { background: var(--krem); padding: 36px 36px 30px; }
+.ogl-dni-ramka { margin: 0 -36px; padding: 0 36px; scroll-padding: 0 36px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.ogl-dni-ramka::-webkit-scrollbar { display: none; }
+.ogl-dni { display: flex; gap: 8px; width: max-content; padding: 2px 0 4px; }
+.ogl-d { flex: 0 0 auto; width: 76px; display: grid; justify-items: center; gap: 2px; padding: 10px 4px 9px; background: #fff; border: 1px solid var(--linia); color: var(--tekst); scroll-snap-align: start; transition: background .2s, border-color .2s, color .2s; }
+.ogl-d:hover { border-color: var(--zloto); }
+.ogl-d small { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--szary); }
+.ogl-d b { font-family: var(--szeryf); font-size: 28px; font-weight: 500; line-height: 1; }
+.ogl-d i { font-style: normal; font-size: 11px; color: var(--zloto); margin-top: 3px; white-space: nowrap; }
+.ogl-d.on { background: var(--ciemny); border-color: var(--ciemny); color: var(--krem); }
+.ogl-d.on small { color: #b9ab97; }
+.ogl-d.on i { color: var(--zloto-jasne); }
+.ogl-dzien { margin: 22px 0 12px; font-size: 13px; color: var(--szary); }
+.ogl-godz { display: flex; flex-wrap: wrap; gap: 8px; }
+.ogl-h { font: 500 14px/1 var(--grot); padding: 13px 18px; border: 1px solid var(--zloto); background: transparent; color: var(--tekst); transition: background .2s, color .2s; }
+.ogl-h:hover { background: #fff; }
+.ogl-h.on { background: var(--zloto); color: #fff; }
+.ogl-h.zajeta { border-color: var(--linia); color: #b3a898; text-decoration: line-through; cursor: default; }
+.ogl-h.zajeta:hover { background: transparent; }
+.ogl-h.twoja { background: var(--ciemny); border-color: var(--ciemny); color: var(--krem); cursor: default; }
+.ogl-blad { margin-top: 10px; font-size: 13px; color: #9b3b2a; }
+.ogl-pola { margin-top: 26px; grid-template-columns: 1fr 1fr; }
+.ogl-gotowe-tyt { font-family: var(--szeryf); font-size: 34px; font-weight: 500; line-height: 1.1; margin: 8px 0 14px; }
+.ogl-gotowe .ogl-tekst { margin: 0 0 24px; }
+@media (max-width: 860px) {
+  .ogladanie { padding: 70px 0 80px; }
+  .ogl-uklad { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .ogl-plan div { grid-template-columns: 1fr; gap: 2px; }
+  .ogl-karta { margin: 0 -18px; padding: 28px 18px 24px; }
+  .ogl-dni-ramka { margin: 0 -18px; padding: 0 18px; scroll-padding: 0 18px; }
+  .ogl-pola { grid-template-columns: 1fr; }
+  .ogl-h { flex: 1 0 calc(33.333% - 6px); padding: 14px 6px; }
+  .ogl-gotowe-tyt { font-size: 28px; }
+  .ogl-d small, .ogl-d i { font-size: 12px; }
+}

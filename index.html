@@ -107,6 +107,46 @@
   </div>
 </section>
 
+<section class="ogladanie" id="ogladanie">
+  <div class="wew ogl-uklad">
+    <div class="ogl-opis">
+      <p class="et">Oglądanie sali</p>
+      <h2 class="tyt">Przyjedźcie zobaczyć salę</h2>
+      <p class="ogl-tekst">Wybierzcie dzień i godzinę. Oprowadza Ewa, nasza koordynatorka wesel, a całość trwa około 40 minut.</p>
+      <dl class="ogl-plan">
+        <div><dt>Sala i parkiet</dt><dd>z ustawieniem stołów na Waszą liczbę gości</dd></div>
+        <div><dt>Pokój pary młodej</dt><dd>i noclegi dla gości obok sali</dd></div>
+        <div><dt>Ogród</dt><dd>miejsce na ślub plenerowy</dd></div>
+        <div><dt>Degustacja</dt><dd>przystawki z menu weselnego</dd></div>
+      </dl>
+      <p class="ogl-tydzien">W tygodniu? Zadzwońcie: <a href="tel:+48600000000">+48 600 000 000</a></p>
+    </div>
+
+    <div class="ogl-karta">
+      <form id="oglForm" autocomplete="off" novalidate>
+        <div class="ogl-dni-ramka">
+          <div class="ogl-dni" id="oglDni" role="listbox" aria-label="Dzień oglądania"></div>
+        </div>
+        <p class="ogl-dzien" id="oglDzien"></p>
+        <div class="ogl-godz" id="oglGodz" role="listbox" aria-label="Godzina"></div>
+        <p class="ogl-blad" id="oglBlad" hidden>Wybierzcie godzinę.</p>
+        <div class="pola ogl-pola">
+          <label>Imię i nazwisko<input name="imie" required autocomplete="off"></label>
+          <label>Telefon<input name="tel" type="tel" required autocomplete="off" inputmode="tel"></label>
+        </div>
+        <button class="btn btn-pelny" type="submit" id="oglBtn">Umów oglądanie</button>
+        <p class="okno-maly">Dzień wcześniej wyślemy SMS z dojazdem.</p>
+      </form>
+      <div class="ogl-gotowe" id="oglGotowe" hidden>
+        <p class="et">Gotowe</p>
+        <h3 class="ogl-gotowe-tyt" id="oglGotoweTyt"></h3>
+        <p class="ogl-tekst" id="oglGotoweTekst"></p>
+        <button class="btn btn-obrys-c" type="button" id="oglZmien">Zmień termin</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="menu-sekcja" id="menu-weselne">
   <div class="wew">
     <div class="sek-nag">
@@ -203,8 +243,8 @@
 <section class="kontakt" id="kontakt">
   <div class="wew kontakt-uklad">
     <div>
-      <h2 class="tyt">Przyjedźcie zobaczyć salę</h2>
-      <p class="kontakt-tekst">Oprowadzamy w soboty i niedziele od 11:00 do 16:00, w tygodniu po telefonie. Spotkanie trwa około 40 minut, z degustacją przystawek.</p>
+      <h2 class="tyt">Kontakt</h2>
+      <p class="kontakt-tekst">Ewa, nasza koordynatorka wesel, odbiera codziennie od 9:00 do 18:00. Oglądanie sali umówicie wyżej, bez dzwonienia.</p>
       <div class="kontakt-btny">
         <button class="btn btn-pelny-c" data-ogladanie>Umów oglądanie sali</button>
         <a class="btn btn-obrys-c" href="#terminy">Zobacz wolne soboty</a>
@@ -262,19 +302,6 @@
       <p class="okno-maly">Bez zaliczki. Trzymamy termin 7 dni, w tym czasie umawiamy oglądanie sali.</p>
     </form>
 
-    <form class="okno-krok" id="formOgladanie" autocomplete="off" hidden>
-      <p class="okno-et">Oglądanie sali</p>
-      <h3 class="okno-tyt">Przyjedźcie zobaczyć salę</h3>
-      <p class="okno-tekst">Oprowadzamy w soboty i niedziele od 11:00 do 16:00, w tygodniu po wcześniejszym telefonie. Trwa to około 40 minut, z degustacją przystawek.</p>
-      <div class="pola">
-        <label>Dzień
-          <select name="dzien" id="dniOgladania"></select>
-        </label>
-        <label>Imię i nazwisko<input name="imie" required autocomplete="off"></label>
-        <label>Telefon<input name="tel" type="tel" required autocomplete="off" inputmode="tel"></label>
-      </div>
-      <button class="btn btn-pelny" type="submit">Umów oglądanie</button>
-    </form>
 
     <div class="okno-krok okno-gotowe" id="gotowe" hidden>
       <p class="okno-et">Gotowe</p>

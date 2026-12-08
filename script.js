@@ -90,10 +90,10 @@
   $("#najblizsza").addEventListener("click", () => sezon ? otworzTermin(sezon) : $("#terminy").scrollIntoView());
 
   // ---------- okno ----------
-  const okno = $("#okno"), fT = $("#formTermin"), fO = $("#formOgladanie"), got = $("#gotowe");
+  const okno = $("#okno"), fT = $("#formTermin"), got = $("#gotowe");
   let wybrany = null;
   function pokaz(krok) {
-    [fT, fO, got].forEach(x => x.hidden = x !== krok);
+    [fT, got].forEach(x => x.hidden = x !== krok);
     okno.hidden = false;
     document.body.style.overflow = "hidden";
     const pole = krok.querySelector("input");
@@ -112,13 +112,11 @@
   }
   miesiace.addEventListener("click", e => { const b = e.target.closest(".sob.wolna"); if (b) otworzTermin(b.dataset.d); });
 
-  // dni oglądania: najbliższe soboty i niedziele
-  const sel = $("#dniOgladania");
-  const d0 = new Date(dzis); d0.setDate(d0.getDate() + 1);
-  for (let n = 0; sel.options.length < 8 && n < 40; n++, d0.setDate(d0.getDate() + 1)) {
-    if (d0.getDay() === 6 || d0.getDay() === 0) sel.add(new Option(`${DNI_K[d0.getDay()]} ${d0.getDate()} ${MIES_D[d0.getMonth()]}, 11:00–16:00`, `${DNI[d0.getDay()]}, ${d0.getDate()} ${MIES_D[d0.getMonth()]}`));
-  }
-  document.querySelectorAll("[data-ogladanie]").forEach(b => b.addEventListener("click", () => { fO.reset(); pokaz(fO); }));
+  // przyciski „Umów oglądanie” prowadzą do sekcji z dniami i godzinami
+  document.querySelectorAll("[data-ogladanie]").forEach(b => b.addEventListener("click", () => {
+    zamknij(); $("#menu").classList.remove("otwarte");
+    $("#ogladanie").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }));
 
   const imie = f => (f.imie.value.trim().split(/\s+/)[0] || "").replace(/^./, c => c.toUpperCase());
   fT.addEventListener("submit", e => {
@@ -131,14 +129,68 @@
     najblizsza();
     pokaz(got);
   });
-  fO.addEventListener("submit", e => {
-    e.preventDefault();
-    $("#gotoweTyt").textContent = "Do zobaczenia w Lipowie";
-    $("#gotoweTekst").textContent = `Dziękujemy${imie(fO) ? ", " + imie(fO) : ""}. Czekamy na Was: ${fO.dzien.value}. Dzień wcześniej wyślemy SMS z dojazdem.`;
-    pokaz(got);
-  });
   okno.addEventListener("click", e => { if (e.target.closest("[data-zamknij]")) zamknij(); });
   addEventListener("keydown", e => { if (e.key === "Escape" && !okno.hidden) zamknij(); });
+
+  // ---------- oglądanie sali: dni i godziny ----------
+  const MIES_K = ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"];
+  const GODZ = ["11:00", "12:00", "13:00", "14:00", "15:00"];
+  const SWIETA = ["12-24", "12-25", "12-26", "01-01", "01-06"];
+  const oglDni = [];
+  for (let d = new Date(dzis), n = 0; oglDni.length < 10 && n < 60; n++) {
+    d.setDate(d.getDate() + 1);
+    const md = klucz(d).slice(5);
+    if ((d.getDay() === 6 || d.getDay() === 0) && !SWIETA.includes(md)) {
+      const r = los(+klucz(d).replace(/-/g, "") * 7 + 3);
+      const blisko = oglDni.length < 2 ? .25 : 0;           // najbliższy weekend bardziej zajęty
+      let zajete = GODZ.map(() => r() < .38 + blisko);
+      if (zajete.every(Boolean)) zajete[2] = false;          // zawsze choć jedna wolna godzina
+      oglDni.push({ d: new Date(d), zajete });
+    }
+  }
+  const oF = $("#oglForm"), oDni = $("#oglDni"), oGodz = $("#oglGodz"), oBtn = $("#oglBtn"), oBlad = $("#oglBlad");
+  let oD = oglDni.findIndex(x => x.zajete.includes(false)), oG = null, oTwoja = null;
+  const DZIEN_P = d => `${DNI[d.getDay()].replace(/^./, c => c.toUpperCase())}, ${d.getDate()} ${MIES_D[d.getMonth()]}`;
+  function rysujOgl() {
+    oDni.innerHTML = oglDni.map((x, i) => {
+      const wolne = x.zajete.filter(z => !z).length;
+      return `<button type="button" role="option" class="ogl-d${i === oD ? " on" : ""}" aria-selected="${i === oD}" data-i="${i}">
+        <small>${DNI_K[x.d.getDay()]}</small><b>${x.d.getDate()}</b><small>${MIES_K[x.d.getMonth()]}</small>
+        <i>${wolne ? wolne + " " + odmiana(wolne, "wolna", "wolne", "wolnych") : "brak"}</i></button>`;
+    }).join("");
+    const dz = oglDni[oD];
+    $("#oglDzien").textContent = `${DZIEN_P(dz.d)} · wybierzcie godzinę`;
+    oGodz.innerHTML = GODZ.map((h, i) => {
+      const twoja = oTwoja && oTwoja[0] === oD && oTwoja[1] === i;
+      const kl = twoja ? " twoja" : dz.zajete[i] ? " zajeta" : i === oG ? " on" : "";
+      return `<button type="button" role="option" class="ogl-h${kl}" data-h="${i}" aria-selected="${i === oG}"${dz.zajete[i] && !twoja ? ' aria-disabled="true"' : ""}>${h}${twoja ? " · Wasza" : ""}</button>`;
+    }).join("");
+    oBtn.textContent = oG === null ? "Umów oglądanie" : `Umów: ${DNI_K[dz.d.getDay()]} ${dz.d.getDate()} ${MIES_K[dz.d.getMonth()]}, ${GODZ[oG]}`;
+  }
+  oDni.addEventListener("click", e => {
+    const b = e.target.closest(".ogl-d"); if (!b) return;
+    oD = +b.dataset.i; oG = null; oBlad.hidden = true; rysujOgl();
+    oDni.querySelector(".on").scrollIntoView({ block: "nearest", inline: "nearest" });
+  });
+  oGodz.addEventListener("click", e => {
+    const b = e.target.closest(".ogl-h"); if (!b || b.classList.contains("zajeta") || b.classList.contains("twoja")) return;
+    oG = +b.dataset.h; oBlad.hidden = true; rysujOgl();
+  });
+  oF.addEventListener("submit", e => {
+    e.preventDefault();
+    if (oG === null) { oBlad.hidden = false; oGodz.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+    if (!oF.imie.value.trim() || !oF.tel.value.trim()) { oF.reportValidity(); return; }
+    const dz = oglDni[oD];
+    dz.zajete[oG] = true; oTwoja = [oD, oG];
+    $("#oglGotoweTyt").textContent = `Do zobaczenia: ${DZIEN_P(dz.d).toLowerCase()}, ${GODZ[oG]}`;
+    $("#oglGotoweTekst").textContent = `Dziękujemy${imie(oF) ? ", " + imie(oF) : ""}. Ewa czeka na Was w Lipowie. Dzień wcześniej wyślemy SMS z dojazdem, a gdyby coś się zmieniło, wystarczy zadzwonić.`;
+    oF.hidden = true; $("#oglGotowe").hidden = false;
+  });
+  $("#oglZmien").addEventListener("click", () => {
+    if (oTwoja) { oglDni[oTwoja[0]].zajete[oTwoja[1]] = false; oTwoja = null; }
+    oG = null; oF.reset(); oF.hidden = false; $("#oglGotowe").hidden = true; rysujOgl();
+  });
+  rysujOgl();
 
   // ---------- nagłówek ----------
   const nag = $("#nag");
